@@ -1,0 +1,19 @@
+const mongoose = require('mongoose');
+
+/**
+ * Connects to MongoDB using MONGO_URI from environment variables.
+ * Exits the process if the initial connection fails so the server
+ * never runs in a broken half-started state.
+ */
+const connectDB = async () => {
+  const mongoUri = process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    throw new Error('MONGO_URI is not defined in environment variables');
+  }
+
+  const conn = await mongoose.connect(mongoUri);
+  console.log(`MongoDB connected: ${conn.connection.host}`);
+};
+
+module.exports = connectDB;
