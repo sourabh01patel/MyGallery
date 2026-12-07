@@ -45,7 +45,12 @@ export default function AuthPage({ mode = 'login' }) {
         navigate('/login');
       }
     } catch (error) {
-      showToast(error.response?.data?.message || 'Authentication failed', 'error');
+      const msg = !error.response
+        ? 'Cannot reach server. Make sure the backend is running on port 5000.'
+        : error.response.data?.errors?.[0]?.message ||
+          error.response.data?.message ||
+          'Authentication failed';
+      showToast(msg, 'error');
     } finally {
       setLoading(false);
     }
